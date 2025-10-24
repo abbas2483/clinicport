@@ -27,38 +27,46 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-24 bg-background">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <span className="text-sm font-semibold text-primary tracking-widest uppercase">
+    <section id="contact" className="scroll-mt-24 bg-background py-20 sm:py-24">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="mb-12 text-center sm:mb-16">
+          <span className="text-xs font-semibold uppercase tracking-[0.4em] text-primary sm:text-sm">
             Get In Touch
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-4 mb-4">
+          <h2 className="mt-4 mb-4 text-3xl font-bold text-foreground sm:text-4xl md:text-5xl">
             Contact Our Team
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Contact us to get a dedicated doctor for your issues. We're here to help you maintain a healthy heart.
+          <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
+            Contact us to get a dedicated doctor for your issues. We're here to
+            help you maintain a healthy heart.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {contactInfo.map((item, index) => {
+        <div className="mb-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {contactInfo.map((item) => {
             const Icon = item.icon;
             return (
               <Card
-                key={index}
-                className="text-center hover:shadow-lg transition-all duration-300 border-border"
+                key={item.title}
+                className="flex h-full flex-col text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
-                <CardContent className="pt-8 pb-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
+                <CardContent className="flex flex-1 flex-col items-center gap-3 px-6 py-8">
+                  <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <Icon className="h-8 w-8" />
                   </div>
-                  <h3 className="text-xl font-bold text-foreground mb-3">{item.title}</h3>
-                  {item.details.map((detail, idx) => (
-                    <p key={idx} className="text-muted-foreground">
-                      {detail}
-                    </p>
-                  ))}
+                  <h3 className="text-xl font-bold text-foreground">
+                    {item.title}
+                  </h3>
+                  <div className="space-y-1">
+                    {item.details.map((detail) => (
+                      <p
+                        key={`${item.title}-${detail}`}
+                        className="text-sm text-muted-foreground sm:text-base"
+                      >
+                        {detail}
+                      </p>
+                    ))}
+                  </div>
                 </CardContent>
               </Card>
             );
@@ -66,7 +74,7 @@ const Contact = () => {
         </div>
 
         <div className="text-center">
-          <Button size="lg" className="shadow-xl">
+          <Button size="lg" className="w-full shadow-xl sm:w-auto">
             Schedule an Appointment
           </Button>
         </div>
