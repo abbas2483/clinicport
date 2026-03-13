@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Award, Users, Clock, HeartHandshake } from "lucide-react";
+import { Award, Users, Clock, HeartHandshake, ArrowRight, CheckCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const About = () => {
   const stats = [
@@ -9,25 +10,21 @@ const About = () => {
       icon: Users,
       number: "15,000+",
       label: "Patients Treated",
-      description: "Successfully treated patients",
     },
     {
       icon: Award,
       number: "25+",
       label: "Years Experience",
-      description: "Of medical excellence",
     },
     {
       icon: Clock,
       number: "24/7",
       label: "Emergency Care",
-      description: "Round-the-clock availability",
     },
     {
       icon: HeartHandshake,
       number: "98%",
       label: "Success Rate",
-      description: "Patient satisfaction score",
     },
   ];
 
@@ -40,88 +37,86 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="scroll-mt-24 bg-background py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+    <section id="about" className="scroll-mt-24 py-24 sm:py-32 bg-muted/30 relative overflow-hidden">
+      {/* Decorative */}
+      <div className="absolute top-1/2 -right-32 w-96 h-96 bg-primary/5 rounded-full blur-[100px]" />
+
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-16 lg:grid-cols-2 lg:gap-20 items-center">
           {/* Left Content */}
           <div className="space-y-8">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.4em] text-primary sm:text-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-5" style={{ fontFamily: 'var(--font-sans)' }}>
                 About Our Center
               </span>
-              <h2 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl md:text-5xl">
-                Leading Heart Care Excellence Since 1999
+              <h2 className="text-4xl sm:text-5xl font-bold text-foreground leading-tight">
+                Leading Heart Care Excellence Since{" "}
+                <span className="gradient-text">1999</span>
               </h2>
             </div>
 
-            <div className="space-y-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <div className="space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg" style={{ fontFamily: 'var(--font-sans)' }}>
               <p>
                 Medicare Cardiology Center has been at the forefront of
                 cardiovascular medicine for over two decades. Our team of
                 world-renowned cardiologists combines cutting-edge technology
-                with compassionate care to deliver the best possible outcomes
-                for our patients.
+                with compassionate care to deliver the best possible outcomes.
               </p>
               <p>
                 We specialize in comprehensive cardiac care, from preventive
-                screenings to complex surgical procedures. Our multidisciplinary
-                approach ensures that every patient receives personalized
-                treatment tailored to their unique needs and medical history.
+                screenings to complex surgical procedures, ensuring every patient
+                receives personalized treatment tailored to their unique needs.
               </p>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">
-                Our Specializations
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {achievements.map((achievement) => (
-                  <Badge
-                    key={achievement}
-                    variant="secondary"
-                    className="px-3 py-1 text-sm"
-                  >
-                    {achievement}
-                  </Badge>
-                ))}
-              </div>
+            {/* Specializations as check marks */}
+            <div className="space-y-3">
+              {achievements.map((achievement) => (
+                <div key={achievement} className="flex items-center gap-3" style={{ fontFamily: 'var(--font-sans)' }}>
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
+                    <CheckCircle className="h-4 w-4 text-primary" />
+                  </div>
+                  <span className="text-sm font-medium text-foreground">{achievement}</span>
+                </div>
+              ))}
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-              <Button size="lg" className="w-full sm:w-auto">
-                Meet Our Team
+            <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 pt-2">
+              <Button asChild size="lg" className="rounded-full px-7 font-semibold shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5">
+                <Link to="/doctors">
+                  Meet Our Team
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Link>
               </Button>
-              <Button
-                size="lg"
-                variant="secondary"
-                className="w-full sm:w-auto"
-              >
-                Our Facilities
+              <Button asChild size="lg" variant="outline" className="rounded-full px-7 font-semibold">
+                <Link to="/about">
+                  Learn More
+                </Link>
               </Button>
             </div>
           </div>
 
-          {/* Right Content - Stats */}
-          <div className="grid gap-6 sm:grid-cols-2">
-            {stats.map((stat) => {
+          {/* Right Content - Stats Grid */}
+          <div className="grid gap-5 sm:grid-cols-2">
+            {stats.map((stat, index) => {
               const Icon = stat.icon;
               return (
                 <Card
                   key={stat.label}
-                  className="group border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  className="group border-0 bg-card shadow-card hover:shadow-card-hover transition-all duration-500 hover:-translate-y-1 overflow-hidden relative"
                 >
-                  <CardContent className="p-6 text-center">
-                    <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                  {/* Subtle gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                  <CardContent className="relative p-7 text-center">
+                    <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/8 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                       <Icon className="h-8 w-8" />
                     </div>
-                    <div className="mb-2 text-3xl font-bold text-foreground">
+                    <div className="mb-1 text-3xl font-bold text-foreground" style={{ fontFamily: 'var(--font-sans)' }}>
                       {stat.number}
                     </div>
-                    <div className="mb-1 text-lg font-semibold text-foreground">
+                    <div className="text-sm font-medium text-muted-foreground" style={{ fontFamily: 'var(--font-sans)' }}>
                       {stat.label}
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      {stat.description}
                     </div>
                   </CardContent>
                 </Card>

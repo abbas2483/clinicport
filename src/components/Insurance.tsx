@@ -1,204 +1,156 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Check, CreditCard, Shield, FileText, Phone } from "lucide-react";
+import { CheckCircle, Shield, CreditCard, Phone, ArrowRight, Heart, Star, Building } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Insurance = () => {
-  const insuranceProviders = [
-    "Blue Cross Blue Shield",
-    "Aetna",
-    "Cigna",
-    "UnitedHealthcare",
-    "Medicare",
-    "Medicaid",
-    "Humana",
-    "Kaiser Permanente",
+  const providers = [
+    { name: "Blue Cross Blue Shield", type: "PPO / HMO", coverage: "Full Coverage", popular: true },
+    { name: "Aetna", type: "PPO / EPO", coverage: "Full Coverage", popular: true },
+    { name: "UnitedHealthcare", type: "PPO / HMO", coverage: "Full Coverage", popular: true },
+    { name: "Cigna", type: "PPO", coverage: "Full Coverage", popular: false },
+    { name: "Medicare", type: "Part A & B", coverage: "Standard Coverage", popular: true },
+    { name: "Medicaid", type: "Standard", coverage: "Basic Coverage", popular: false },
+    { name: "Humana", type: "PPO / HMO", coverage: "Full Coverage", popular: false },
+    { name: "Kaiser Permanente", type: "HMO", coverage: "Full Coverage", popular: false },
   ];
 
   const services = [
-    {
-      category: "Consultation Services",
-      items: [
-        { name: "Initial Consultation", price: "$250", covered: true },
-        { name: "Follow-up Visit", price: "$150", covered: true },
-        { name: "Emergency Consultation", price: "$400", covered: true },
-        { name: "Telemedicine Consultation", price: "$100", covered: false },
-      ],
-    },
-    {
-      category: "Diagnostic Tests",
-      items: [
-        { name: "ECG/EKG", price: "$150", covered: true },
-        { name: "Echocardiogram", price: "$450", covered: true },
-        { name: "Stress Test", price: "$600", covered: true },
-        { name: "Heart CT Scan", price: "$1,200", covered: true },
-      ],
-    },
-    {
-      category: "Procedures",
-      items: [
-        { name: "Cardiac Catheterization", price: "$3,500", covered: true },
-        { name: "Angioplasty", price: "$8,000", covered: true },
-        { name: "Pacemaker Installation", price: "$15,000", covered: true },
-        { name: "Heart Surgery", price: "Variable", covered: true },
-      ],
-    },
+    { name: "Initial Consultation", price: "$150 - $250", description: "Comprehensive initial cardiac evaluation" },
+    { name: "ECG / EKG Testing", price: "$50 - $100", description: "Basic heart rhythm testing and analysis" },
+    { name: "Echocardiography", price: "$200 - $500", description: "Ultrasound imaging of the heart" },
+    { name: "Stress Test", price: "$200 - $400", description: "Exercise or pharmacological stress testing" },
+    { name: "Cardiac CT Scan", price: "$300 - $800", description: "Advanced cardiac imaging" },
+    { name: "Holter Monitor (24hr)", price: "$150 - $300", description: "Extended heart rhythm monitoring" },
   ];
 
   const paymentOptions = [
-    {
-      icon: CreditCard,
-      title: "Flexible Payment Plans",
-      description:
-        "0% interest financing options available for qualifying patients",
-    },
-    {
-      icon: Shield,
-      title: "Insurance Pre-Authorization",
-      description:
-        "We handle all insurance paperwork and pre-authorization requests",
-    },
-    {
-      icon: FileText,
-      title: "Transparent Pricing",
-      description:
-        "No hidden fees - all costs discussed upfront with detailed estimates",
-    },
+    { icon: CreditCard, title: "Credit & Debit Cards", description: "All major cards accepted" },
+    { icon: Building, title: "Payment Plans", description: "Interest-free financing available" },
+    { icon: Shield, title: "Insurance Billing", description: "Direct insurance billing" },
+    { icon: Heart, title: "Financial Assistance", description: "For qualifying patients" },
   ];
 
   return (
-    <section id="insurance" className="scroll-mt-24 bg-accent py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="mb-12 text-center sm:mb-16">
-          <span className="text-xs font-semibold uppercase tracking-[0.4em] text-primary sm:text-sm">
-            Insurance & Billing
-          </span>
-          <h2 className="mt-4 mb-4 text-3xl font-bold text-foreground sm:text-4xl md:text-5xl">
-            Affordable Heart Care for Everyone
-          </h2>
-          <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
-            We accept most major insurance plans and offer flexible payment
-            options to ensure everyone has access to quality cardiac care.
-          </p>
-        </div>
+    <section id="insurance" className="scroll-mt-24 py-24 sm:py-32 bg-background relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-96 h-96 bg-primary/3 rounded-full blur-[120px]" />
 
-        {/* Insurance Providers */}
-        <div className="mb-12">
-          <h3 className="mb-6 text-center text-2xl font-semibold text-foreground">
-            Accepted Insurance Plans
-          </h3>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {insuranceProviders.map((provider) => (
-              <div
-                key={provider}
-                className="rounded-lg bg-card p-4 text-center shadow-sm transition-all duration-300 hover:shadow-md"
-              >
-                <p className="text-sm font-medium text-foreground">
-                  {provider}
-                </p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 text-center">
-            <p className="text-sm text-muted-foreground">
-              Don't see your insurance?{" "}
-              <span className="text-primary">Contact us</span> - we may still be
-              able to help
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+        {/* Accepted Providers */}
+        <div className="mb-24">
+          <div className="mb-16 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-6" style={{ fontFamily: 'var(--font-sans)' }}>
+              Accepted Insurance
+            </span>
+            <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-5">
+              Insurance Plans We Accept
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground leading-relaxed" style={{ fontFamily: 'var(--font-sans)' }}>
+              We work with most major insurance providers to ensure accessible cardiac care.
             </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {providers.map((provider) => (
+              <Card key={provider.name} className={`group border-0 shadow-card hover:shadow-card-hover transition-all duration-500 hover:-translate-y-1 overflow-hidden relative ${provider.popular ? 'bg-card' : 'bg-card/80'}`}>
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/0 via-primary/30 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <CardContent className="p-5">
+                  <div className="flex items-center justify-between mb-3">
+                    <Shield className="h-8 w-8 text-primary/60" />
+                    {provider.popular && (
+                      <Badge className="text-[10px] rounded-full bg-primary/10 text-primary hover:bg-primary/10 border-0">Popular</Badge>
+                    )}
+                  </div>
+                  <h3 className="font-bold text-foreground mb-1 text-sm" style={{ fontFamily: 'var(--font-sans)' }}>{provider.name}</h3>
+                  <p className="text-xs text-muted-foreground mb-1" style={{ fontFamily: 'var(--font-sans)' }}>{provider.type}</p>
+                  <div className="flex items-center gap-1.5">
+                    <CheckCircle className="h-3.5 w-3.5 text-emerald-500" />
+                    <span className="text-xs text-emerald-600 font-medium" style={{ fontFamily: 'var(--font-sans)' }}>{provider.coverage}</span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
 
         {/* Service Pricing */}
-        <div className="mb-12 grid gap-8 lg:grid-cols-3">
-          {services.map((serviceGroup) => (
-            <Card key={serviceGroup.category} className="border-border bg-card">
-              <CardHeader>
-                <CardTitle className="text-xl">
-                  {serviceGroup.category}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {serviceGroup.items.map((item) => (
-                  <div
-                    key={item.name}
-                    className="flex items-center justify-between"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Check
-                        className={`h-4 w-4 ${
-                          item.covered ? "text-green-500" : "text-gray-400"
-                        }`}
-                      />
-                      <span className="text-sm text-foreground">
-                        {item.name}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium">{item.price}</span>
-                      {item.covered && (
-                        <Badge variant="secondary" className="text-xs">
-                          Covered
-                        </Badge>
-                      )}
-                    </div>
+        <div className="mb-24">
+          <div className="mb-16 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-6" style={{ fontFamily: 'var(--font-sans)' }}>
+              Transparent Pricing
+            </span>
+            <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-5">
+              Service Pricing Guide
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground leading-relaxed" style={{ fontFamily: 'var(--font-sans)' }}>
+              Transparent pricing for our most common cardiac services. Actual costs may vary based on insurance coverage.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <Card key={service.name} className="group border-0 bg-card shadow-card hover:shadow-card-hover transition-all duration-500 hover:-translate-y-1 overflow-hidden relative">
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/0 via-primary/30 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <CardContent className="p-6">
+                  <h3 className="font-bold text-foreground mb-1" style={{ fontFamily: 'var(--font-serif)' }}>{service.name}</h3>
+                  <p className="text-sm text-muted-foreground mb-3" style={{ fontFamily: 'var(--font-sans)' }}>{service.description}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xl font-bold gradient-text" style={{ fontFamily: 'var(--font-sans)' }}>{service.price}</span>
+                    <Badge variant="secondary" className="rounded-full text-xs">Out-of-pocket</Badge>
                   </div>
-                ))}
-              </CardContent>
-            </Card>
-          ))}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
 
         {/* Payment Options */}
-        <div className="mb-12 grid gap-6 md:grid-cols-3">
-          {paymentOptions.map((option) => {
-            const Icon = option.icon;
-            return (
-              <Card
-                key={option.title}
-                className="border-border bg-card text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-              >
-                <CardContent className="p-6">
-                  <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Icon className="h-8 w-8" />
-                  </div>
-                  <h3 className="mb-2 text-lg font-semibold text-foreground">
-                    {option.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {option.description}
-                  </p>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
+        <div>
+          <div className="mb-16 text-center">
+            <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-5">
+              Payment Options
+            </h2>
+          </div>
 
-        {/* Call to Action */}
-        <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-primary/10">
-          <CardContent className="p-8 text-center">
-            <Phone className="mx-auto mb-4 h-12 w-12 text-primary" />
-            <h3 className="mb-2 text-2xl font-bold text-foreground">
-              Need Help with Insurance or Billing?
-            </h3>
-            <p className="mb-6 text-muted-foreground">
-              Our dedicated billing team is here to help you understand your
-              coverage and payment options. Call us for a free insurance
-              verification.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4">
-              <Button size="lg" className="w-full sm:w-auto">
-                Call Insurance Team
-              </Button>
-              <Button
-                size="lg"
-                variant="secondary"
-                className="w-full sm:w-auto"
-              >
-                Get Cost Estimate
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-14">
+            {paymentOptions.map((option) => {
+              const Icon = option.icon;
+              return (
+                <Card key={option.title} className="group border-0 bg-card shadow-card hover:shadow-card-hover transition-all duration-500 hover:-translate-y-1">
+                  <CardContent className="p-6 text-center">
+                    <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/8 text-primary group-hover:scale-110 transition-transform duration-300">
+                      <Icon className="h-7 w-7" />
+                    </div>
+                    <h3 className="font-bold text-foreground mb-1" style={{ fontFamily: 'var(--font-sans)' }}>{option.title}</h3>
+                    <p className="text-sm text-muted-foreground" style={{ fontFamily: 'var(--font-sans)' }}>{option.description}</p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          {/* Billing Help CTA */}
+          <div className="text-center">
+            <Card className="border-0 bg-gradient-to-r from-primary/5 to-primary/10 shadow-card inline-block">
+              <CardContent className="p-10">
+                <Phone className="h-10 w-10 mx-auto mb-4 text-primary" />
+                <h3 className="text-2xl font-bold text-foreground mb-3">
+                  Need Billing Assistance?
+                </h3>
+                <p className="text-muted-foreground max-w-md mx-auto mb-6" style={{ fontFamily: 'var(--font-sans)' }}>
+                  Our billing team is here to help with insurance verification, claims, and payment plans.
+                </p>
+                <Button asChild size="lg" className="rounded-full px-8 font-semibold shadow-lg shadow-primary/20">
+                  <Link to="/contact">
+                    Contact Billing Team
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
       </div>
     </section>
   );

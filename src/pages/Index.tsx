@@ -1,18 +1,15 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
+import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Link } from "react-router-dom";
 import {
   Heart,
-  Users,
-  Award,
-  Clock,
   Star,
   Phone,
   Calendar,
@@ -22,37 +19,10 @@ import {
   ArrowRight,
   Play,
   MessageSquare,
+  Shield,
 } from "lucide-react";
 
 const Index = () => {
-  const highlights = [
-    {
-      icon: Users,
-      title: "Expert Doctors",
-      description: "Board-certified cardiologists with decades of experience",
-      link: "/doctors",
-    },
-    {
-      icon: Award,
-      title: "Quality Care",
-      description: "98% patient satisfaction with state-of-the-art facilities",
-      link: "/about",
-    },
-    {
-      icon: Clock,
-      title: "24/7 Emergency",
-      description: "Round-the-clock cardiac emergency services available",
-      link: "/contact",
-    },
-  ];
-
-  const stats = [
-    { number: "15,000+", label: "Patients Treated", icon: Users },
-    { number: "25+", label: "Years Experience", icon: Award },
-    { number: "98%", label: "Success Rate", icon: CheckCircle },
-    { number: "24/7", label: "Emergency Care", icon: Clock },
-  ];
-
   const featuredDoctors = [
     {
       name: "Dr. Sarah Johnson",
@@ -76,13 +46,13 @@ const Index = () => {
   const testimonials = [
     {
       name: "Robert Thompson",
-      text: "Dr. Johnson and her team saved my life. The cardiac surgery was flawless.",
+      text: "Dr. Johnson and her team saved my life. The cardiac surgery was flawless and the aftercare extraordinary.",
       rating: 5,
       condition: "Heart Surgery Patient",
     },
     {
       name: "Maria Gonzalez",
-      text: "The preventive cardiology program transformed my health completely.",
+      text: "The preventive cardiology program transformed my health completely. I couldn't be more grateful.",
       rating: 5,
       condition: "Preventive Care",
     },
@@ -94,18 +64,21 @@ const Index = () => {
       description: "Immediate cardiac catheterization available 24/7",
       icon: Heart,
       urgency: "Critical",
+      color: "text-rose-600 bg-rose-500/10",
     },
     {
       title: "Chest Pain Evaluation",
       description: "Rapid diagnostic testing and treatment",
       icon: Stethoscope,
       urgency: "Urgent",
+      color: "text-amber-600 bg-amber-500/10",
     },
     {
       title: "Arrhythmia Management",
       description: "Advanced electrophysiology emergency care",
       icon: Activity,
       urgency: "Priority",
+      color: "text-blue-600 bg-blue-500/10",
     },
   ];
 
@@ -113,151 +86,73 @@ const Index = () => {
     <div className="min-h-screen">
       <Navigation />
       <Hero />
-
-      {/* Stats Section */}
-      <section className="py-16 bg-accent/50">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-6 md:grid-cols-4">
-            {stats.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <Card
-                  key={stat.label}
-                  className="text-center bg-card border-border"
-                >
-                  <CardContent className="p-6">
-                    <Icon className="h-8 w-8 mx-auto mb-3 text-primary" />
-                    <div className="text-3xl font-bold text-foreground mb-1">
-                      {stat.number}
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      {stat.label}
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Quick Highlights */}
-      <section className="py-20 bg-background">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="mb-16 text-center">
-            <h2 className="text-4xl font-bold text-foreground mb-4">
-              Why Choose Medicare Cardiology?
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Your heart health is our priority. We provide comprehensive
-              cardiac care with compassion and cutting-edge medical technology.
-            </p>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-3 mb-16">
-            {highlights.map((highlight) => {
-              const Icon = highlight.icon;
-              return (
-                <Card
-                  key={highlight.title}
-                  className="text-center border-border bg-card hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
-                >
-                  <CardHeader className="pb-4">
-                    <div className="mx-auto mb-6 inline-flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <Icon className="h-10 w-10" />
-                    </div>
-                    <CardTitle className="text-2xl mb-2">
-                      {highlight.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground mb-6 leading-relaxed">
-                      {highlight.description}
-                    </p>
-                    <Button
-                      asChild
-                      variant="outline"
-                      size="lg"
-                      className="w-full"
-                    >
-                      <Link to={highlight.link}>
-                        Learn More
-                        <ArrowRight className="h-4 w-4 ml-2" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <About />
+      <Services />
 
       {/* Featured Doctors */}
-      <section className="py-20 bg-accent">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="mb-16 text-center">
-            <span className="text-sm font-semibold uppercase tracking-wider text-primary">
+      <section className="py-24 sm:py-32 bg-muted/30 relative overflow-hidden">
+        <div className="absolute bottom-0 right-0 w-80 h-80 bg-primary/5 rounded-full blur-[100px]" />
+        <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div className="mb-16 text-center sm:mb-20">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-6" style={{ fontFamily: 'var(--font-sans)' }}>
               Our Medical Team
             </span>
-            <h2 className="text-4xl font-bold text-foreground mt-4 mb-4">
+            <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-5">
               Meet Our Expert Cardiologists
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Board-certified specialists committed to providing exceptional
-              cardiac care.
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground leading-relaxed" style={{ fontFamily: 'var(--font-sans)' }}>
+              Board-certified specialists committed to providing exceptional cardiac care.
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 mb-12">
+          <div className="grid gap-8 md:grid-cols-2 mb-14 max-w-4xl mx-auto">
             {featuredDoctors.map((doctor) => (
               <Card
                 key={doctor.name}
-                className="overflow-hidden bg-card border-border hover:shadow-lg transition-all duration-300"
+                className="group overflow-hidden border-0 bg-card shadow-card hover:shadow-elevated transition-all duration-500 hover:-translate-y-2"
               >
                 <div className="flex">
-                  <div className="w-1/3">
+                  <div className="w-2/5 relative overflow-hidden">
                     <img
                       src={doctor.image}
                       alt={doctor.name}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/10" />
                   </div>
-                  <div className="w-2/3 p-6">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="flex items-center">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star
-                            key={`${doctor.name}-star-${i}`}
-                            className={`h-4 w-4 ${
-                              i < Math.floor(doctor.rating)
-                                ? "fill-yellow-400 text-yellow-400"
-                                : "text-gray-300"
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span className="text-sm text-muted-foreground">
+                  <div className="w-3/5 p-6">
+                    <div className="flex items-center gap-1.5 mb-3">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star
+                          key={`${doctor.name}-star-${i}`}
+                          className={`h-3.5 w-3.5 ${
+                            i < Math.floor(doctor.rating)
+                              ? "fill-amber-400 text-amber-400"
+                              : "text-gray-200"
+                          }`}
+                        />
+                      ))}
+                      <span className="text-xs text-muted-foreground ml-1" style={{ fontFamily: 'var(--font-sans)' }}>
                         ({doctor.rating})
                       </span>
                     </div>
-                    <h3 className="text-xl font-bold text-foreground mb-1">
+                    <h3 className="text-lg font-bold text-foreground mb-0.5">
                       {doctor.name}
                     </h3>
-                    <p className="text-primary font-medium mb-1">
+                    <p className="text-primary text-sm font-semibold mb-0.5" style={{ fontFamily: 'var(--font-sans)' }}>
                       {doctor.title}
                     </p>
-                    <p className="text-sm text-muted-foreground mb-4">
+                    <p className="text-xs text-muted-foreground mb-4" style={{ fontFamily: 'var(--font-sans)' }}>
                       {doctor.specialization}
                     </p>
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <span className="text-sm text-green-600 font-medium">
+                      <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse-soft" />
+                      <span className="text-xs text-emerald-600 font-semibold" style={{ fontFamily: 'var(--font-sans)' }}>
                         {doctor.availability}
                       </span>
                     </div>
-                    <Button size="sm" className="w-full">
-                      <Calendar className="h-4 w-4 mr-2" />
+                    <Button size="sm" className="w-full rounded-full font-semibold shadow-sm text-xs">
+                      <Calendar className="h-3.5 w-3.5 mr-1.5" />
                       Book Appointment
                     </Button>
                   </div>
@@ -267,7 +162,7 @@ const Index = () => {
           </div>
 
           <div className="text-center">
-            <Button asChild size="lg" variant="secondary">
+            <Button asChild size="lg" variant="outline" className="rounded-full px-8 font-semibold">
               <Link to="/doctors">
                 View All Doctors
                 <ArrowRight className="h-4 w-4 ml-2" />
@@ -277,47 +172,49 @@ const Index = () => {
         </div>
       </section>
 
-      <Services />
-
       {/* Emergency Services */}
-      <section className="py-20 bg-destructive/5 border-t border-destructive/20">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="mb-16 text-center">
-            <span className="text-sm font-semibold uppercase tracking-wider text-destructive">
+      <section className="py-24 sm:py-32 bg-background relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-96 h-96 bg-destructive/3 rounded-full blur-[120px]" />
+
+        <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div className="mb-16 text-center sm:mb-20">
+            <span className="inline-flex items-center gap-2 rounded-full border border-destructive/20 bg-destructive/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-destructive mb-6" style={{ fontFamily: 'var(--font-sans)' }}>
               Emergency Care
             </span>
-            <h2 className="text-4xl font-bold text-foreground mt-4 mb-4">
+            <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-5">
               24/7 Cardiac Emergency Services
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              When every second counts, our emergency cardiac team is ready to
-              provide life-saving care.
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground leading-relaxed" style={{ fontFamily: 'var(--font-sans)' }}>
+              When every second counts, our emergency cardiac team is ready to provide life-saving care.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3 mb-12">
+          <div className="grid gap-6 md:grid-cols-3 mb-14">
             {emergencyServices.map((service) => {
               const Icon = service.icon;
               return (
                 <Card
                   key={service.title}
-                  className="bg-card border-destructive/20 hover:shadow-lg transition-all duration-300"
+                  className="group border-0 bg-card shadow-card hover:shadow-card-hover transition-all duration-500 hover:-translate-y-2 overflow-hidden relative"
                 >
-                  <CardHeader>
-                    <div className="flex items-center justify-between mb-4">
-                      <Icon className="h-8 w-8 text-destructive" />
-                      <Badge variant="destructive" className="text-xs">
+                  <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-destructive/0 via-destructive/60 to-destructive/0 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+                  <CardContent className="p-7">
+                    <div className="flex items-center justify-between mb-5">
+                      <div className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${service.color} transition-transform duration-300 group-hover:scale-110`}>
+                        <Icon className="h-7 w-7" />
+                      </div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-destructive bg-destructive/8 px-3 py-1 rounded-full" style={{ fontFamily: 'var(--font-sans)' }}>
                         {service.urgency}
-                      </Badge>
+                      </span>
                     </div>
-                    <CardTitle className="text-xl">{service.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground mb-4">
+                    <h3 className="text-xl font-bold text-foreground mb-2" style={{ fontFamily: 'var(--font-serif)' }}>
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-5 leading-relaxed" style={{ fontFamily: 'var(--font-sans)' }}>
                       {service.description}
                     </p>
-                    <Button variant="destructive" size="sm" className="w-full">
-                      <Phone className="h-4 w-4 mr-2" />
+                    <Button variant="destructive" size="sm" className="w-full rounded-full font-semibold">
+                      <Phone className="h-3.5 w-3.5 mr-2" />
                       Call Emergency: 911
                     </Button>
                   </CardContent>
@@ -326,17 +223,18 @@ const Index = () => {
             })}
           </div>
 
-          <div className="text-center bg-card rounded-lg p-8 border border-destructive/20">
-            <h3 className="text-2xl font-bold text-foreground mb-4">
+          {/* Emergency Hotline */}
+          <div className="text-center rounded-2xl bg-gradient-to-r from-destructive/5 to-destructive/10 border border-destructive/10 p-10">
+            <Phone className="h-10 w-10 mx-auto mb-4 text-destructive" />
+            <h3 className="text-2xl font-bold text-foreground mb-3">
               Cardiac Emergency Hotline
             </h3>
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <Phone className="h-6 w-6 text-destructive" />
-              <span className="text-3xl font-bold text-destructive">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <span className="text-4xl font-bold text-destructive" style={{ fontFamily: 'var(--font-sans)' }}>
                 0-800-777-2331
               </span>
             </div>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground text-sm" style={{ fontFamily: 'var(--font-sans)' }}>
               Available 24/7 for cardiac emergencies and urgent consultations
             </p>
           </div>
@@ -344,53 +242,54 @@ const Index = () => {
       </section>
 
       {/* Patient Testimonials */}
-      <section className="py-20 bg-background">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="mb-16 text-center">
-            <span className="text-sm font-semibold uppercase tracking-wider text-primary">
+      <section className="py-24 sm:py-32 bg-muted/30 relative overflow-hidden">
+        <div className="absolute top-1/2 left-0 w-72 h-72 bg-primary/5 rounded-full blur-[100px]" />
+
+        <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div className="mb-16 text-center sm:mb-20">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-6" style={{ fontFamily: 'var(--font-sans)' }}>
               Patient Stories
             </span>
-            <h2 className="text-4xl font-bold text-foreground mt-4 mb-4">
+            <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-5">
               What Our Patients Say
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Real experiences from patients who trust us with their heart
-              health.
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground leading-relaxed" style={{ fontFamily: 'var(--font-sans)' }}>
+              Real experiences from patients who trust us with their heart health.
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 mb-12">
+          <div className="grid gap-8 md:grid-cols-2 mb-14 max-w-4xl mx-auto">
             {testimonials.map((testimonial) => (
               <Card
                 key={testimonial.name}
-                className="bg-card border-border p-8"
+                className="border-0 bg-card shadow-card hover:shadow-card-hover transition-all duration-500 hover:-translate-y-1 overflow-hidden"
               >
-                <CardContent className="p-0">
-                  <div className="flex items-center gap-1 mb-4">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-0.5 mb-5">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={`${testimonial.name}-star-${i}`}
-                        className="h-5 w-5 fill-yellow-400 text-yellow-400"
+                        className="h-4 w-4 fill-amber-400 text-amber-400"
                       />
                     ))}
                   </div>
-                  <blockquote className="text-lg text-foreground mb-6 leading-relaxed">
+                  <blockquote className="text-base text-foreground mb-6 leading-relaxed" style={{ fontFamily: 'var(--font-sans)' }}>
                     "{testimonial.text}"
                   </blockquote>
-                  <div className="flex items-center gap-4">
-                    <Avatar className="h-12 w-12">
-                      <AvatarFallback className="bg-primary/10 text-primary">
+                  <div className="flex items-center gap-4 pt-5 border-t border-border/50">
+                    <Avatar className="h-12 w-12 ring-2 ring-primary/10">
+                      <AvatarFallback className="bg-primary/8 text-primary font-bold text-sm" style={{ fontFamily: 'var(--font-sans)' }}>
                         {testimonial.name
                           .split(" ")
                           .map((n) => n[0])
                           .join("")}
                       </AvatarFallback>
                     </Avatar>
-                    <div>
-                      <div className="font-semibold text-foreground">
+                    <div style={{ fontFamily: 'var(--font-sans)' }}>
+                      <div className="font-semibold text-foreground text-sm">
                         {testimonial.name}
                       </div>
-                      <div className="text-sm text-muted-foreground">
+                      <div className="text-xs text-muted-foreground">
                         {testimonial.condition}
                       </div>
                     </div>
@@ -401,7 +300,7 @@ const Index = () => {
           </div>
 
           <div className="text-center">
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="outline" className="rounded-full px-8 font-semibold">
               <Link to="/reviews">
                 <MessageSquare className="h-4 w-4 mr-2" />
                 Read More Reviews
@@ -412,54 +311,58 @@ const Index = () => {
       </section>
 
       {/* Video Section */}
-      <section className="py-20 bg-accent">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-12 lg:grid-cols-2 items-center">
+      <section className="py-24 sm:py-32 bg-background relative overflow-hidden">
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/3 rounded-full blur-[120px]" />
+
+        <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div className="grid gap-16 lg:grid-cols-2 items-center">
             <div>
-              <h2 className="text-4xl font-bold text-foreground mb-6">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-primary mb-6" style={{ fontFamily: 'var(--font-sans)' }}>
+                Our Technology
+              </span>
+              <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-6">
                 Advanced Cardiac Care Technology
               </h2>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed" style={{ fontFamily: 'var(--font-sans)' }}>
                 Take a virtual tour of our state-of-the-art cardiac
                 catheterization lab and see how our cutting-edge technology
                 helps save lives every day.
               </p>
-              <div className="space-y-4 mb-8">
-                <div className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-primary" />
-                  <span className="text-foreground">
-                    Latest cardiac imaging technology
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-primary" />
-                  <span className="text-foreground">
-                    Minimally invasive procedures
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-primary" />
-                  <span className="text-foreground">
-                    Robot-assisted cardiac surgery
-                  </span>
-                </div>
+              <div className="space-y-4 mb-8" style={{ fontFamily: 'var(--font-sans)' }}>
+                {[
+                  "Latest cardiac imaging technology",
+                  "Minimally invasive procedures",
+                  "Robot-assisted cardiac surgery",
+                ].map((item) => (
+                  <div key={item} className="flex items-center gap-3">
+                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
+                      <CheckCircle className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="text-foreground font-medium text-sm">{item}</span>
+                  </div>
+                ))}
               </div>
-              <Button size="lg">
+              <Button size="lg" className="rounded-full px-8 font-semibold shadow-lg shadow-primary/20">
                 <Play className="h-5 w-5 mr-2" />
                 Watch Virtual Tour
               </Button>
             </div>
             <div className="relative">
-              <Card className="overflow-hidden">
-                <div className="aspect-video bg-muted flex items-center justify-center">
+              <Card className="overflow-hidden border-0 shadow-elevated rounded-2xl">
+                <div className="aspect-video bg-gradient-to-br from-muted to-muted/50 flex items-center justify-center group cursor-pointer">
                   <div className="text-center">
-                    <Play className="h-16 w-16 mx-auto mb-4 text-primary" />
-                    <p className="text-muted-foreground">
+                    <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary mb-4 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 group-hover:scale-110 shadow-lg shadow-primary/10">
+                      <Play className="h-8 w-8 ml-1" />
+                    </div>
+                    <p className="text-sm text-muted-foreground font-medium" style={{ fontFamily: 'var(--font-sans)' }}>
                       Virtual Facility Tour
                     </p>
                   </div>
                 </div>
               </Card>
+              {/* Decorative dots */}
+              <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/5 rounded-2xl -z-10" />
+              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-primary/3 rounded-2xl -z-10" />
             </div>
           </div>
         </div>
